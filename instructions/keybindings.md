@@ -95,6 +95,7 @@ A barra fica **encostada no topo da tela**: jogar o mouse até a borda de cima j
 | `SUPER+ALT+F` | Notas do Feather |
 | `SUPER+ALT+G` | GitHub: CI falhando, revisões pedidas, seus PRs, notificações |
 | `SUPER+ALT+U` | Atualizações do sistema (pacman e AUR) |
+| `SUPER+ALT+O` | Inicialização: apps da sessão e serviços do boot |
 
 | Ação | Efeito |
 |---|---|
