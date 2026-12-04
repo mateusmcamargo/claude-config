@@ -24,12 +24,15 @@ Lista dos atalhos configurados nas máquinas de Mateus. Atualizar este arquivo s
 | `SUPER+SHIFT+ALT+V` | Apaga um item do histórico da área de transferência |
 | `SUPER+SHIFT+W` | Reinicia o papel de parede salvo (imagem ou cena ASCII, `vitral --restore desktop`) |
 | `SUPER+W` | Abre/fecha o vitral: faixa inferior para escolher o wallpaper do desktop, lock, greeter e GRUB |
-| `SUPER+T` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, nord); Enter aplica via `theme.py apply --reload` |
-| `SUPER+P` | Pseudo-tiling |
+| `SUPER+P` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, nord); Enter aplica via `theme.py apply --reload` |
+| `SUPER+Z` | Abre/fecha o WhatsApp (ZapZap), igual ao ícone da waybar |
 | `SUPER+J` | Alterna a divisão (layout dwindle) |
-| `SUPER+setas` | Movem e encaixam a janela em foco, como no Windows (tabela abaixo); não trocam o foco |
+| `SUPER+setas` | Movem e encaixam a janela em foco, como no Windows (tabela abaixo); não trocam o foco. Com o winsnap desligado (menu da waybar), movem o foco entre janelas (padrão do Hyprland) |
+| `SUPER+SHIFT+esquerda` / `SUPER+SHIFT+direita` | Move a janela para o workspace anterior / próximo (com ou sem winsnap) |
 | `SUPER+1..0` | Vai para o workspace 1 a 10 |
 | `SUPER+SHIFT+1..0` | Move a janela para o workspace 1 a 10 |
+| `SUPER+-` (ou `-` do teclado numérico) | Vai para a minimalspace (workspace nomeada `minimal`, cor ciano, sem efeitos); repetir volta ao workspace anterior |
+| `SUPER+=` (ou `+` do teclado numérico) | Vai para a chillspace (workspace nomeada `chill`, cor rosa, barra translúcida); repetir volta ao workspace anterior |
 | `SUPER+S` | Abre o Spotify |
 | `SUPER+N` | Nova nota autoadesiva (Feather), perto do cursor |
 | `SUPER+SHIFT+N` | Mostra ou esconde todas as notas autoadesivas |
@@ -72,32 +75,62 @@ Logo após minimizar com `SUPER+baixo`, `SUPER+cima` restaura a janela, desde qu
 
 ## Waybar
 
-Padrão dos ícones com menu: clique esquerdo abre o menu (rofi abaixo da barra), clique do meio liga/desliga ou alterna a função principal. Menus com um gerenciador terminam em "Open manager".
+Padrão dos ícones com menu (waytile): clique esquerdo abre o menu **na hora**, abaixo do mouse; clique do meio e clique direito fazem a ação rápida (ligar/desligar, silenciar, alternar). Clicar de novo no ícone fecha o menu. O clique duplo não tem função. Menus com um gerenciador têm "Open manager".
+
+A barra fica **encostada no topo da tela**: jogar o mouse até a borda de cima já acerta os ícones.
+
+**Bandeja**: o chevron `‹` à esquerda do ícone de rede guarda GitHub, atualizações, processos, sistema, Bluetooth e brilho. Clique abre a bandeja (os ícones aparecem à esquerda do chevron); outro clique fecha. Fechada, a cor do chevron avisa: vermelho = CI falhando ou sistema crítico, laranja = sistema alto, ciano = atualizações ou algo no GitHub, cinza = tudo normal. Os menus de dentro também abrem pelos atalhos abaixo e por linhas dentro de outros menus ("Bluetooth" no Wi-Fi, "Display" no som, "Processes" no sistema).
+
+| Atalho | Menu (abre no canto direito, abaixo dos ícones; de novo fecha) |
+|---|---|
+| `SUPER+ALT+A` | Som: saídas, entradas, mudo, volume |
+| `SUPER+ALT+W` | Wi-Fi e VPN |
+| `SUPER+ALT+B` | Bluetooth |
+| `SUPER+ALT+D` | Tela: brilho, luz noturna e agenda |
+| `SUPER+ALT+E` | Bateria e perfil de energia |
+| `SUPER+ALT+N` | Notificações |
+| `SUPER+ALT+S` | Sistema: CPU, RAM, disco, apps |
+| `SUPER+ALT+P` | Processos: contêineres, emuladores, servidores |
+| `SUPER+ALT+C` | Relógio, calendário e previsão do tempo |
+| `SUPER+ALT+F` | Notas do Feather |
+| `SUPER+ALT+G` | GitHub: CI falhando, revisões pedidas, seus PRs, notificações |
+| `SUPER+ALT+U` | Atualizações do sistema (pacman e AUR) |
 
 | Ação | Efeito |
 |---|---|
-| Rolagem sobre o ícone de brilho ou volume | Ajusta o valor e mostra o aviso na tela |
-| Clique no ícone de volume | Menu de som: silenciar, escolher saída (alto-falante, fone, HDMI, Bluetooth) e microfone, "Fix audio" quando o som trava, rodapé abre o pavucontrol; de novo fecha |
-| Clique do meio no ícone de volume | Silencia |
-| Clique direito no ícone de volume | Abre os sliders de volume (pavucontrol, de novo fecha) |
-| Clique no ícone de rede | Menu do Wi-Fi: redes com sinal, conectar (pede senha se preciso), desconectar, ligar/desligar, switch de VPN (Proton, servidor mais rápido), rodapé abre o nmtui |
-| Clique do meio no ícone de rede | Liga ou desliga o Wi-Fi |
-| Clique no ícone do sistema (coração) | Menu do sistema: CPU, RAM, disco, GPU NVIDIA, ventoinhas, apps mais pesados (escolher um oferece fechar ou forçar), rodapé abre o btop; de novo fecha |
+| Rolagem sobre o ícone de volume (ou de brilho, na bandeja) | Ajusta o valor e mostra o aviso na tela |
+| Clique no ícone de volume | Menu de som: silenciar, volume, microfone, "Phone audio", escolher saída e entrada, "Fix audio" quando o som trava, "Open manager" (pavucontrol), linha "Display" |
+| Clique do meio ou direito no ícone de volume | Silencia |
+| Clique no ícone de rede | Menu do Wi-Fi: ligar/desligar, VPN (Proton, servidor mais rápido), redes com sinal, conectar (pede senha se preciso), desconectar, esquecer, "Open manager" (nmtui), linha "Bluetooth" |
+| Clique do meio ou direito no ícone de rede | Liga ou desliga o Wi-Fi |
+| Clique no chevron (bandeja) | Abre ou fecha a bandeja |
+| Clique no ícone do sistema (coração, na bandeja) | Menu do sistema: RAM, disco, CPU, GPU NVIDIA, ventoinhas, apps mais pesados com Reset/Close/Force kill, "Open manager" (btop), linha "Processes" |
 | Clique direito no ícone do sistema | Abre o btop (de novo fecha) |
-| Clique no ícone de Bluetooth | Menu do Bluetooth: dispositivos pareados, conectar/desconectar, rodapé abre o blueman (de novo fecha) |
+| Clique no ícone de Bluetooth (na bandeja) | Menu do Bluetooth: liga/desliga, dispositivos pareados, conectar/desconectar, "Open manager" (blueman) |
 | Clique do meio ou direito no ícone de Bluetooth | Liga ou desliga o Bluetooth |
-| Clique no wayplayer (play/pause, nome da faixa ou cava) | Pausa ou retoma; clique direito ou rolagem para cima avança; rolagem para baixo volta |
-| Clique no ícone do WhatsApp (verde = mensagens não lidas) | Abre o ZapZap; de novo esconde a janela (continua recebendo mensagens em segundo plano) |
-| Clique no ícone da pena (Feather) | Menu das notas: nova nota, switch "Show notes", "All notes" e uma linha por nota (escolher mostra a nota); de novo fecha |
-| Clique do meio no ícone da pena | Mostra ou esconde todas as notas (o ícone fica cinza enquanto escondidas) |
-| Clique no ícone de brilho | Menu de tela: luz noturna, temperatura e agenda (sliders), brilho (slider) (de novo fecha) |
-| Clique do meio no ícone de brilho | Liga ou desliga a luz noturna na hora (a agenda 19:00–07:00 retoma no próximo horário) |
+| Clique no ícone de processos (na bandeja) | Menu de processos: iniciar os parados, parar e reiniciar os rodando (contêineres); seções Containers, Emulators e Servers com ações por linha |
+| Clique do meio ou direito no ícone de processos | Para os contêineres rodando; inicia os parados quando nenhum roda |
+| Clique num lançador do centro (Firefox, VSCodium, nvim, FilmCraft) | Foca a janela do app (cliques seguidos alternam entre as janelas dele); só abre se não houver nenhuma |
+| Clique do meio num lançador | Abre uma nova janela do app |
+| Clique no ícone do WhatsApp (verde = mensagens não lidas) | Abre o ZapZap; de novo esconde a janela (continua recebendo mensagens) |
+| Clique no ícone da pena (Feather) | Menu das notas: nova nota, switch "Show notes", "All notes" e uma linha por nota |
+| Clique do meio ou direito no ícone da pena | Mostra ou esconde todas as notas (o ícone fica cinza enquanto escondidas) |
+| Clique no ícone de brilho (na bandeja) | Menu de tela: luz noturna, temperatura e agenda (sliders), brilho (slider) |
+| Clique do meio ou direito no ícone de brilho | Liga ou desliga a luz noturna na hora (a agenda 19:00–07:00 retoma no próximo horário) |
 | Clique na câmera (esquerda) | Começa ou para a gravação de tela; clique direito alterna o áudio: nenhum → microfone → sistema |
-| Clique no ícone da bateria | Menu da bateria: nível e tempo restante, escolher o perfil de energia, consumo, saúde e limite de carga (de novo fecha) |
-| Clique do meio no ícone da bateria | Alterna o perfil de energia: power-saver → balanced → performance |
-| Clique no sino | Menu de notificações: não perturbe, cartões com cor, ícone, título e corpo (o ✕ de cada um apaga só ela; tecla Delete também), "Clear all" no rodapé (de novo fecha) |
-| Clique do meio no sino | Liga ou desliga o modo não perturbe |
-| Clique no relógio | Waytile do relógio: relógio grande em ASCII, calendário do mês com o dia de hoje e a data por extenso (de novo fecha) |
+| Clique no mascote do Claude Code (ao lado da câmera) | Abre o Claude Code num kitty (classe `claude-code`) |
+| Clique no ícone da bateria | Menu da bateria: nível e tempo restante, perfil de energia, consumo, saúde, limite de carga, "Always on" |
+| Clique do meio ou direito no ícone da bateria | Alterna o perfil de energia: power-saver → balanced → performance |
+| Clique no sino | Menu de notificações: não perturbe, "Clear all", cartões (o ✕ de cada um apaga só ela; tecla Delete também) |
+| Clique do meio ou direito no sino | Liga ou desliga o modo não perturbe |
+| Clique no relógio (hora · clima) | Menu do relógio: relógio grande em ASCII, calendário do mês, data por extenso e, rolando, a previsão do tempo (condição atual, próximas horas, próximos dias) |
+| Clique no ícone do GitHub (vermelho = CI falhando, ciano = revisão pedida; some sem nada) | Menu do GitHub: abrir notificações, marcar todas como lidas, atualizar; seções Failing CI, Review requested, Your pull requests e Notifications (escolher abre no navegador) |
+| Clique do meio ou direito no ícone do GitHub | Consulta o GitHub agora |
+| Clique no ícone de atualizações (some sem pendências) | Menu de atualizações: "Update system" (yay -Syu no kitty), "Check now", pacotes por origem |
+| Clique do meio ou direito no ícone de atualizações | Consulta as atualizações agora |
+| Ícone de microfone ou tela (privacidade) | Aparece só enquanto algum app usa o microfone (laranja) ou compartilha a tela (vermelho) |
+| Clique no botão vermelho (power) | Menu de energia: desligar, reiniciar, bloquear, suspender, sair |
+| Clique direito em qualquer espaço vazio da barra | Waytile de configurações abaixo do mouse: Reset waybar (reinicia), Open btop, switch "Window snapping" (desligado = autotiling padrão do Hyprland, `SUPER+setas` movem o foco e `SUPER+V` alterna flutuante; ligado = winsnap); de novo fecha |
 
 ## Waydeck (painel de apps, toque no SUPER)
 

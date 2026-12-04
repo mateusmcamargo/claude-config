@@ -1,8 +1,30 @@
 {
   "autoUpdatesChannel": "latest",
-  "theme": "dark-ansi",
+  "theme": "custom:archangel",
   "permissions": {
     "defaultMode": "plan"
   },
-  "model": "opus"
+  "model": "sonnet",
+  "enabledPlugins": {
+    "postman@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "kotlin-lsp@claude-plugins-official": true,
+    "vercel@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "feedbackDrafts": "off"
 }

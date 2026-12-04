@@ -7,10 +7,17 @@ As configurações base estão em `settings/settings.base.json` e são mescladas
 | Chave | Valor | Efeito |
 |---|---|---|
 | `autoUpdatesChannel` | `latest` | O Claude Code recebe as versões mais recentes assim que publicadas |
-| `theme` | `dark-ansi` | Tema escuro com cores ANSI do terminal |
+| `theme` | `custom:archangel` | Tema personalizado de `themes/archangel.json`, baseado em `dark-ansi` |
 | `permissions.defaultMode` | `plan` | Cada sessão inicia em modo de planejamento, sem executar alterações até a aprovação do plano |
-| `model` | `opus` | Cada sessão inicia com o modelo Opus |
-| `statusLine` | gerada | Comando da barra de status, gerado pelo setup com o caminho da máquina atual |
+| `model` | `sonnet` | Cada sessão inicia com o modelo Sonnet |
+| `enabledPlugins` | Postman, Vercel e LSP de Lua, TypeScript e Kotlin | Plugins habilitados |
+| `extraKnownMarketplaces` | `anthropics/skills` e `anthropics/claude-plugins-official` | Repositórios de plugins conhecidos |
+| `feedbackDrafts` | `off` | Desativa os rascunhos de comentários ao fornecedor |
+| `statusLine` | gerada | Comando da barra de status, gerado pelo setup com o caminho da máquina atual (no Linux e no macOS, com atualização a cada 30 segundos) |
+
+## Hooks do Linux
+
+O arquivo `settings/settings.linux.json` contém os hooks de notificação sonora (`UserPromptSubmit`, `Notification` e `Stop`). O `setup.sh` os mescla somente no Linux e quando o script `~/.config/claude-notify/notify.sh`, mantido no repositório `arch-config`, está instalado.
 
 ## Regras de mesclagem
 
@@ -36,6 +43,6 @@ Para adicionar outro servidor, incluir uma entrada em `settings/mcp.json` com os
 ## Como adicionar uma nova configuração
 
 1. Alterar a configuração no Claude Code (por exemplo, pelo comando `/config`).
-2. Executar `scripts/sync-from-local`. Apenas as chaves `autoUpdatesChannel`, `theme`, `permissions` e `model` são copiadas.
+2. Executar `scripts/sync-from-local`. Apenas as chaves `autoUpdatesChannel`, `theme`, `permissions`, `model`, `enabledPlugins`, `extraKnownMarketplaces` e `feedbackDrafts` são copiadas (no Linux, também os hooks).
 3. Para gerenciar outra chave, editar `settings/settings.base.json` manualmente e ajustar a lista de chaves nos scripts `sync-from-local`.
 4. Registrar a alteração em um commit.

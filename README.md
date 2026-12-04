@@ -43,8 +43,10 @@ curl -fsSL https://raw.githubusercontent.com/mateusmcamargo/claude-config/main/s
 
 | Item | Destino | Descrição |
 |---|---|---|
-| Configurações | `~/.claude/settings.json` | Tema `dark-ansi`, canal de atualização `latest`, modo de permissão `plan` e modelo `opus` |
-| Barra de status | `~/.claude/statusline.ps1` ou `statusline.sh` | Três linhas: contexto, repositório e ramo, uso semanal, modelo, tokens e tempo de sessão |
+| Configurações | `~/.claude/settings.json` | Tema `custom:archangel`, canal de atualização `latest`, modo de permissão `plan`, modelo `sonnet`, plugins habilitados e repositórios de plugins |
+| Tema | `~/.claude/themes/archangel.json` | Tema personalizado baseado em `dark-ansi` |
+| Notificações (somente Linux) | `~/.claude/settings.json` | Hooks que executam `~/.config/claude-notify/notify.sh`, mesclados apenas quando o script (do repositório `arch-config`) está instalado |
+| Barra de status | `~/.claude/statusline.ps1` ou `statusline.sh` | Três linhas com limites de uso, repositório e ramo, modelo, contexto, tokens e tempo de sessão (ver [docs/statusline.md](docs/statusline.md)) |
 | Instruções globais | `~/.claude/CLAUDE.md` e `~/.claude/keybindings.md` | Preferências de código (comentários em inglês, indentação de 4 espaços, sem quebra de linha ao final do arquivo) e lista dos atalhos em uso (ver [docs/instructions.md](docs/instructions.md)) |
 | Servidor MCP | `~/.claude.json` (escopo de usuário) | Playwright (`@playwright/mcp`) com o navegador Chromium, para o Claude Code controlar um navegador e testar aplicações. Requer Node.js e a instalação do navegador (ver [docs/new-machine.md](docs/new-machine.md)) |
 
@@ -55,7 +57,8 @@ O script de instalação mescla as configurações ao `settings.json` existente:
 ## Estrutura
 
 ```
-settings/      configurações base e servidores MCP em JSON
+settings/      configurações base, hooks do Linux e servidores MCP em JSON
+themes/        temas personalizados do Claude Code
 instructions/  instruções globais (CLAUDE.md) e atalhos em uso
 statusline/    barra de status para Windows e Linux/macOS
 scripts/       setup, sync-from-local e doctor

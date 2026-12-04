@@ -61,6 +61,16 @@ foreach ($src in Get-ChildItem (Join-Path $root 'instructions') -Filter '*.md') 
     if (-not $DryRun) { Copy-Item $src.FullName $dst -Force }
 }
 
+# Custom Claude Code themes
+foreach ($src in Get-ChildItem (Join-Path $root 'themes') -Filter '*.json') {
+    $themes = Join-Path $ClaudeHome 'themes'
+    Plan "Copiando tema para $(Join-Path $themes $src.Name)"
+    if (-not $DryRun) {
+        New-Item -ItemType Directory -Path $themes -Force | Out-Null
+        Copy-Item $src.FullName $themes -Force
+    }
+}
+
 # Estado atual das configurações
 $current = New-Object psobject
 if (Test-Path $settingsPath) {

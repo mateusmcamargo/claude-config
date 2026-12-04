@@ -17,7 +17,7 @@ $cfg = $null
 if (Test-Path $settings) { try { $cfg = Get-Content $settings -Raw | ConvertFrom-Json } catch { } }
 Check ($null -ne $cfg) 'settings.json existe e é um JSON válido' 'Execute scripts\setup.ps1.'
 if ($cfg) {
-    Check ($cfg.theme -eq 'dark-ansi') 'tema dark-ansi' 'Execute scripts\setup.ps1.'
+    Check ($cfg.theme -eq 'custom:archangel') 'tema archangel' 'Execute scripts\setup.ps1.'
     Check ($cfg.permissions.defaultMode -eq 'plan') 'modo de permissão plan' 'Execute scripts\setup.ps1.'
     Check ($null -ne $cfg.statusLine) 'statusLine configurado' 'Execute scripts\setup.ps1.'
 }

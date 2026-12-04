@@ -9,6 +9,12 @@ Instruções válidas para todos os projetos. Este arquivo é instalado em `~/.c
 - **Sem quebra de linha ao final do arquivo.** A última linha de todo arquivo de código, configuração ou documentação termina sem o caractere de nova linha. Ao editar um arquivo que termina com quebra de linha, removê-la.
 - O VSCodium e o Neovim desta pessoa já estão configurados com 4 espaços (`editor.tabSize: 4` e `~/.config/nvim/init.lua`). Código gerado deve seguir o mesmo padrão para não divergir do que o editor produz.
 
+## Testes
+
+- **Testes só quando eu mandar.** Vale para todos os projetos. Sem um pedido explícito, não rodar testes automatizados, lint ou outras verificações, nem fazer testes visuais ou manuais (emulador, instalar ou abrir o app, navegador, capturas de tela). Pedir uma mudança ou o fim de uma etapa não é pedir testes, e um pedido não vale para a rodada seguinte.
+- No relato, dizer que os testes não foram rodados e o que ficou sem conferir.
+- Antes de rodar qualquer comando de verificação, consultar a documentação do projeto, que define o que conta como teste.
+
 ## Atalhos
 
 Os atalhos de teclado e mouse em uso estão em @keybindings.md. Consultar essa lista antes de criar ou alterar qualquer atalho, para não sobrescrever um atalho existente.

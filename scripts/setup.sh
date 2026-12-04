@@ -66,9 +66,20 @@ for SRC in "$ROOT"/instructions/*.md; do
   [ "$DRY_RUN" = 1 ] || cp "$SRC" "$DST"
 done
 
+# Custom Claude Code themes
+for SRC in "$ROOT"/themes/*.json; do
+  plan "Copiando tema para $CLAUDE_HOME/themes/$(basename "$SRC")"
+  [ "$DRY_RUN" = 1 ] || { mkdir -p "$CLAUDE_HOME/themes"; cp "$SRC" "$CLAUDE_HOME/themes/"; }
+done
+
 MERGED="$(jq -n --argjson cur "$CURRENT" --slurpfile base "$ROOT/settings/settings.base.json" \
   --arg cmd "bash \"$STATUS_DST\"" \
-  '$cur * $base[0] * {statusLine: {type: "command", command: $cmd}}')"
+  '$cur * $base[0] * {statusLine: {type: "command", command: $cmd, refreshInterval: 30}}')"
+
+# Linux hooks, only where the notification script they call is installed (arch-config)
+if [ "$(uname -s)" = Linux ] && [ -x "$HOME/.config/claude-notify/notify.sh" ]; then
+  MERGED="$(jq -n --argjson cur "$MERGED" --slurpfile linux "$ROOT/settings/settings.linux.json" '$cur * $linux[0]')"
+fi
 
 plan "Gravando $SETTINGS"
 if [ "$DRY_RUN" = 1 ]; then

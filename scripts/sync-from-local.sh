@@ -20,8 +20,23 @@ for DST in "$ROOT"/instructions/*.md; do
 done
 
 if [ -f "$CLAUDE_HOME/settings.json" ]; then
-  jq '{autoUpdatesChannel, theme, permissions, model} | with_entries(select(.value != null))' \
-    "$CLAUDE_HOME/settings.json" > "$ROOT/settings/settings.base.json"
-  echo "[sync] settings.base.json atualizado (chaves: autoUpdatesChannel, theme, permissions, model)"
+  # printf drops the trailing newline that jq writes
+  printf '%s' "$(jq '{autoUpdatesChannel, theme, permissions, model, enabledPlugins, extraKnownMarketplaces, feedbackDrafts} | with_entries(select(.value != null))' \
+    "$CLAUDE_HOME/settings.json")" > "$ROOT/settings/settings.base.json"
+  echo "[sync] settings.base.json atualizado (chaves: autoUpdatesChannel, theme, permissions, model, enabledPlugins, extraKnownMarketplaces, feedbackDrafts)"
+  # hooks call Linux scripts: kept apart from the settings shared with Windows
+  if [ "$(uname -s)" = Linux ] && jq -e '.hooks' "$CLAUDE_HOME/settings.json" >/dev/null; then
+    printf '%s' "$(jq '{hooks}' "$CLAUDE_HOME/settings.json")" > "$ROOT/settings/settings.linux.json"
+    echo "[sync] settings.linux.json atualizado (chave: hooks)"
+  fi
 fi
+
+# Custom themes: only the files this repository already tracks
+for DST in "$ROOT"/themes/*.json; do
+  SRC="$CLAUDE_HOME/themes/$(basename "$DST")"
+  if [ -f "$SRC" ]; then
+    cp "$SRC" "$DST"
+    echo "[sync] tema $(basename "$DST") copiado"
+fi
+done
 echo '[sync] Revise o resultado com "git diff" antes de registrar o commit.'

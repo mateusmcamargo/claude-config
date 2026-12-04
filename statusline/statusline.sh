@@ -1,11 +1,25 @@
 #!/usr/bin/env bash
 # Claude Code status line for Linux and macOS. Requires jq and git.
-# Line 1: context bar, repository (branch).
-# Line 2: weekly usage, time until reset, current file.
-# Line 3: model, last action, lines added/removed, tokens, prompt cache, session time.
+# Line 1: 5h limit usage, time until it resets, repository (branch).
+# Line 2: weekly limit usage, time until it resets, current file.
+# Line 3: model, context window usage, last action, lines added/removed, tokens, prompt cache,
+# session time.
 
 input="$(cat)"
 j() { echo "$input" | jq -r "$1 // empty" 2>/dev/null; }
+# State for the hyprbars pill (winsnap CClaudeDeco): model id, name, effort and permission mode, one
+# file per Claude process ($PPID). The mode is not in the JSON; the last "permission-mode" entry of the
+# transcript has it.
+if [ -n "$XDG_RUNTIME_DIR" ]; then
+    mkdir -p "$XDG_RUNTIME_DIR/claudebar"
+    cb_mode="default"
+    if [ -f "$(j '.transcript_path')" ]; then
+        cb_found="$(tail -c 1000000 "$(j '.transcript_path')" | grep -o '"type":"permission-mode","permissionMode":"[A-Za-z]*"' | tail -n 1 | sed 's/.*:"//; s/"$//')"
+        [ -n "$cb_found" ] && cb_mode="$cb_found"
+    fi
+    printf '%s\t%s\t%s\t%s' "$(j '.model.id')" "$(j '.model.display_name')" "$(j '.effort.level')" "$cb_mode" \
+        > "$XDG_RUNTIME_DIR/claudebar/$PPID.tmp" && mv -f "$XDG_RUNTIME_DIR/claudebar/$PPID.tmp" "$XDG_RUNTIME_DIR/claudebar/$PPID"
+fi
 
 model="$(j '.model.display_name')"; [ -n "$model" ] || model="$(j '.model.id')"; [ -n "$model" ] || model="?"
 cwd="$(j '.workspace.current_dir')"; [ -n "$cwd" ] || cwd="$(j '.cwd')"
@@ -72,32 +86,61 @@ if [ "$h" -gt 0 ]; then dur="${h}h${m}m"; elif [ "$m" -gt 0 ]; then dur="${m}m${
 
 sep="${dim} │ ${reset}"
 
-line1="$(colorof "$pct")$(bar "$pct") ${pct}%${reset}"
+# Usage limits. A session only learns them from its own last API response, so an idle one keeps
+# old numbers: every session shares the newest values through one cache file per window.
+limits_dir="${XDG_CACHE_HOME:-$HOME/.cache}/claude-statusline"
+now="$(date +%s)"
+limit() { # $1 = five_hour | seven_day; prints "<used %> <resets_at>", nothing without data
+    local f="$limits_dir/$1" new_pct new_at old_pct="" old_at=""
+    new_pct="$(j ".rate_limits.$1.used_percentage | numbers | round")"
+    new_at="$(j ".rate_limits.$1.resets_at | numbers | floor")"
+    [ -f "$f" ] && read -r old_pct old_at < "$f"
+    case "$old_pct$old_at" in *[!0-9]*) old_pct=""; old_at="" ;; esac
+    if [ -n "$new_pct" ] && [ -n "$new_at" ]; then
+        # a later reset is a newer window; inside one window the usage only grows
+        if [ -z "$old_at" ] || [ "$new_at" -gt $(( old_at + 60 )) ] ||
+            { [ "$new_at" -ge $(( old_at - 60 )) ] && [ "$new_pct" -gt "$old_pct" ]; }; then
+            old_pct="$new_pct"; old_at="$new_at"
+            mkdir -p "$limits_dir" && printf '%s %s\n' "$old_pct" "$old_at" > "$f.$$" && mv -f "$f.$$" "$f"
+        fi
+    fi
+    [ -n "$old_at" ] && echo "$old_pct $old_at"
+}
+usage() { # $1 = window; prints "<bar> <pct>% | resets in <time>" with fixed widths
+    local used at left txt="--"
+    read -r used at <<< "$(limit "$1")"
+    [ -n "$at" ] || return 0
+    left=$(( at - now ))
+    if [ "$left" -le 0 ]; then
+        used=0 # the window has reset: 0 until a session gets fresh data
+    elif [ "$left" -ge 86400 ]; then
+        txt="$(( left / 86400 ))d$(( (left % 86400) / 3600 ))h"
+    elif [ "$left" -ge 3600 ]; then
+        txt="$(( left / 3600 ))h$(( (left % 3600) / 60 ))m"
+    else
+        txt="$(( left / 60 ))m"
+    fi
+    echo "$(colorof "$used")$(bar "$used") $(printf '%3s' "$used")%${reset}${sep}resets in $(printf '%-6s' "$txt")"
+}
+
+parts1=()
+fh="$(usage five_hour)"
+[ -n "$fh" ] && parts1+=("$fh")
 if [ -n "$repo" ]; then
-    r="📁 $repo"; [ -n "$branch" ] && r+=" ($branch)"
-    line1+="${sep}${r}"
+    r="󰉋 $repo"; [ -n "$branch" ] && r+=" ($branch)"
+    parts1+=("$r")
 fi
 
 parts2=()
-wp="$(j '.rate_limits.seven_day.used_percentage')"
-if [ -n "$wp" ]; then
-    wpct="${wp%%.*}"
-    parts2+=("$(colorof "$wpct")$(bar "$wpct") ${wpct}%${reset}")
-    wr="$(j '.rate_limits.seven_day.resets_at')"
-    if [ -n "$wr" ]; then
-        left=$(( wr - $(date +%s) ))
-        if [ "$left" -gt 0 ]; then
-            d=$(( left / 86400 )); hh=$(( (left % 86400) / 3600 )); mm=$(( (left % 3600) / 60 ))
-            if [ "$d" -gt 0 ]; then parts2+=("resets in ${d}d${hh}h"); else parts2+=("resets in ${hh}h${mm}m"); fi
-        fi
-    fi
-fi
-[ -n "$file" ] && parts2+=("📄 $file")
+wk="$(usage seven_day)"
+[ -n "$wk" ] && parts2+=("$wk")
+[ -n "$file" ] && parts2+=("󰈔 $file")
 
 join() { local IFS=$'\x1f'; local out="$*"; echo "${out//$'\x1f'/$sep}"; }
 
 parts3=("${magenta}${model}${reset}")
-[ -n "$action" ] && parts3+=("⚡ $action")
+parts3+=("ctx $(colorof "$pct")${pct}%${reset}")
+[ -n "$action" ] && parts3+=("󱐋 $action")
 parts3+=("${green}+${added}${reset} ${red}-${removed}${reset}")
 parts3+=("${cyan}${tokens} tok${reset}")
 # Prompt cache of the last API call (current_usage is null before the first one)
@@ -110,8 +153,8 @@ if [ "$ctotal" -gt 0 ]; then
     if [ "$hit" -ge 90 ]; then cc="$green"; elif [ "$hit" -ge 70 ]; then cc="$yellow"; else cc="$red"; fi
     parts3+=("cache ${cc}${hit}%${reset}")
 fi
-parts3+=("⏱ $dur")
+parts3+=("󰔛 $dur")
 
-echo "$line1"
+[ "${#parts1[@]}" -gt 0 ] && join "${parts1[@]}"
 [ "${#parts2[@]}" -gt 0 ] && join "${parts2[@]}"
 join "${parts3[@]}"
