@@ -48,7 +48,7 @@ curl -fsSL https://raw.githubusercontent.com/mateusmcamargo/claude-config/main/s
 | Notificações (somente Linux) | `~/.claude/settings.json` | Hooks que executam `~/.config/claude-notify/notify.sh`, mesclados apenas quando o script (do repositório `arch-config`) está instalado |
 | Barra de status | `~/.claude/statusline.ps1` ou `statusline.sh` | Três linhas com limites de uso, repositório e ramo, modelo, contexto, tokens e tempo de sessão (ver [docs/statusline.md](docs/statusline.md)) |
 | Instruções globais | `~/.claude/CLAUDE.md` e `~/.claude/keybindings.md` | Preferências de código (comentários em inglês, indentação de 4 espaços, sem quebra de linha ao final do arquivo) e lista dos atalhos em uso (ver [docs/instructions.md](docs/instructions.md)) |
-| Servidor MCP | `~/.claude.json` (escopo de usuário) | Playwright (`@playwright/mcp`) com o navegador Chromium, para o Claude Code controlar um navegador e testar aplicações. Requer Node.js e a instalação do navegador (ver [docs/new-machine.md](docs/new-machine.md)) |
+| Servidor MCP (por projeto) | `.mcp.json` do projeto | Playwright (`@playwright/mcp`) com o navegador Chromium, a partir de `settings/playwright.mcp.json`. Requer Node.js e a instalação do navegador (ver [docs/new-machine.md](docs/new-machine.md)) |
 
 O comando do Windows remove o caractere de marcação de ordem de bytes (BOM) do script, necessário para que o PowerShell 5.1 leia corretamente os acentos.
 

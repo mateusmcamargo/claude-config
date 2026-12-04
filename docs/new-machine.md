@@ -18,7 +18,7 @@ Utilizar o comando de uma linha descrito no [README](../README.md) ou clonar o r
 
 ## 3. Instalar o navegador do Playwright
 
-O servidor MCP `playwright` utiliza o Chromium distribuído pelo Playwright. A instalação é feita uma única vez por máquina e não requer privilégios de administrador:
+O servidor MCP `playwright`, ativado por projeto (ver [settings.md](settings.md)), utiliza o Chromium distribuído pelo Playwright. A instalação é feita uma única vez por máquina e não requer privilégios de administrador:
 
 ```bash
 npx -y -p @playwright/mcp@latest playwright install chromium

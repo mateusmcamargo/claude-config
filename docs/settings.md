@@ -32,13 +32,13 @@ Os servidores MCP são definidos em `settings/mcp.json` e não em `settings.base
 
 | Servidor | Comando | Finalidade |
 |---|---|---|
-| `playwright` | `npx @playwright/mcp@latest --browser chromium` | Controle de navegador para testar aplicações web. Requer Node.js |
+| — | — | Nenhum servidor é registrado no escopo de usuário |
 
-O parâmetro `--browser chromium` faz o servidor utilizar o Chrome for Testing, distribuído pelo próprio Playwright, em vez do Google Chrome instalado no sistema. Dessa forma, o navegador não depende de instalação com privilégios de administrador e funciona em distribuições Linux sem pacote oficial do Google Chrome. O navegador é instalado uma única vez por máquina, conforme descrito em [new-machine.md](new-machine.md).
+O Playwright (`@playwright/mcp`) é usado somente nos projetos web, pois cada sessão do Claude Code que o carrega consome cerca de 240 MB de memória. Para ativá-lo em um projeto, copiar `settings/playwright.mcp.json` para `.mcp.json` na raiz dele. O parâmetro `--browser chromium` utiliza o Chrome for Testing, distribuído pelo próprio Playwright, instalado uma única vez por máquina conforme [new-machine.md](new-machine.md).
 
-Como o script de instalação não altera servidores já registrados, uma máquina com o registro anterior deve removê-lo com `claude mcp remove playwright -s user` e executar o setup novamente.
+Uma máquina com o registro anterior deve removê-lo com `claude mcp remove playwright -s user`.
 
-Para adicionar outro servidor, incluir uma entrada em `settings/mcp.json` com os campos `command` e `args`. O `scripts/doctor` verifica o registro do servidor `playwright`.
+Para adicionar um servidor global, incluir uma entrada em `settings/mcp.json` com os campos `command` e `args`.
 
 ## Como adicionar uma nova configuração
 
