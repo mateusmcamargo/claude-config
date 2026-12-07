@@ -120,6 +120,7 @@ A barra fica **encostada no topo da tela**: jogar o mouse até a borda de cima j
 | Clique do meio ou direito no ícone de brilho | Liga ou desliga a luz noturna na hora (a agenda 19:00–07:00 retoma no próximo horário) |
 | Clique na câmera (esquerda) | Começa ou para a gravação de tela; clique direito alterna o áudio: nenhum → microfone → sistema |
 | Clique no mascote do Claude Code (ao lado da câmera) | Abre o Claude Code num kitty (classe `claude-code`) |
+| Arrastar um mascote do Claude Code | Fica pendurado no ponteiro, pela tela toda; solto num trecho vazio da barra cai ali, solto abaixo dela cai na barra de título da janela embaixo, ou até a borda de baixo da tela (vira a casa dele até a sessão fechar); solto sobre um ícone, continua preso até o ponteiro chegar num vazio. Clicar sem arrastar abre o Claude Code |
 | Clique no ícone da bateria | Menu da bateria: nível e tempo restante, perfil de energia, consumo, saúde, limite de carga, "Always on" |
 | Clique do meio ou direito no ícone da bateria | Alterna o perfil de energia: power-saver → balanced → performance |
 | Clique no sino | Menu de notificações: não perturbe, "Clear all", cartões (o ✕ de cada um apaga só ela; tecla Delete também) |
@@ -302,6 +303,7 @@ Líder = `Espaço` (o which-key mostra as opções ao digitar o líder). Esquema
 | Firefox | `CTRL+Q` | Desativado (não fecha o navegador) |
 | Thunar | Menu de contexto | Open Terminal Here, Open in Neovim, Copy Path, Open as Root, Edit as Root |
 | kitty | `CTRL+SHIFT+V` | Cola |
+| Clawd (app dos mascotes) | `1` / `2` / `3`, `q` ou `Esc` | Abas claudes / personalities / behavior; fecha |
 
 ## Feather (notas autoadesivas)
 
