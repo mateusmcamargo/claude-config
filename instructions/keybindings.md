@@ -61,6 +61,13 @@ Lista dos atalhos configurados nas máquinas de Mateus. Atualizar este arquivo s
 
 Logo após minimizar com `SUPER+baixo`, `SUPER+cima` restaura a janela, desde que o foco não tenha sido trocado para outra janela.
 
+## Widgets do desktop
+
+| Ação | Efeito |
+|---|---|
+| Arrastar um widget (botão esquerdo, no desktop) | Move na grade; guias aparecem no meio da tela |
+| Passar o mouse num quadrado do widget do GitHub | Mostra as contribuições do dia |
+
 ## Barra de título das janelas (hyprbars e winsnap)
 
 | Ação | Efeito |
