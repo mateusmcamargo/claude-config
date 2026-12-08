@@ -65,7 +65,10 @@ Logo após minimizar com `SUPER+baixo`, `SUPER+cima` restaura a janela, desde qu
 
 | Ação | Efeito |
 |---|---|
+| Clique direito num espaço vazio do desktop | Menu do desktop: "Widgets" (passar o mouse abre a lista ao lado), wallpapers, temas, notas, screenshot, gravação, terminal, arquivos, bloquear, energia; `Esc` ou clique fora fecha |
+| Arrastar num espaço vazio do desktop (botão esquerdo) | Seleciona os widgets sob o retângulo; arrastar um deles move todos, clique do meio ou direito remove todos, clicar no desktop limpa |
 | Arrastar um widget (botão esquerdo, no desktop) | Move na grade; guias aparecem no meio da tela |
+| Clique do meio ou direito num widget | Remove o widget, com animação (volta pelo `SUPER+P`, aba Widgets) |
 | Passar o mouse num quadrado do widget do GitHub | Mostra as contribuições do dia |
 
 ## Barra de título das janelas (hyprbars e winsnap)
@@ -125,8 +128,8 @@ A barra fica **encostada no topo da tela**: jogar o mouse até a borda de cima j
 | Clique do meio ou direito no ícone da pena | Mostra ou esconde todas as notas (o ícone fica cinza enquanto escondidas) |
 | Clique no ícone de brilho (na bandeja) | Menu de tela: luz noturna, temperatura e agenda (sliders), brilho (slider) |
 | Clique do meio ou direito no ícone de brilho | Liga ou desliga a luz noturna na hora (a agenda 19:00–07:00 retoma no próximo horário) |
-| Clique na câmera (esquerda) | Começa ou para a gravação de tela; clique direito alterna o áudio: nenhum → microfone → sistema |
-| Clique no mascote do Claude Code (ao lado da câmera) | Abre o Claude Code num kitty (classe `claude-code`) |
+| Clique na câmera (direita) | Começa ou para a gravação de tela; clique direito alterna o áudio: nenhum → microfone → sistema |
+| Clique no mascote do Claude Code (à esquerda da barra) | Abre o Claude Code num kitty (classe `claude-code`) |
 | Arrastar um mascote do Claude Code | Fica pendurado no ponteiro, pela tela toda; solto num trecho vazio da barra cai ali, solto abaixo dela cai na barra de título da janela embaixo, ou até a borda de baixo da tela (vira a casa dele até a sessão fechar); solto sobre um ícone, continua preso até o ponteiro chegar num vazio. Clicar sem arrastar abre o Claude Code |
 | Clique no ícone da bateria | Menu da bateria: nível e tempo restante, perfil de energia, consumo, saúde, limite de carga, "Always on" |
 | Clique do meio ou direito no ícone da bateria | Alterna o perfil de energia: power-saver → balanced → performance |
