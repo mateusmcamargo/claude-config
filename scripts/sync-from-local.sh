@@ -21,9 +21,9 @@ done
 
 if [ -f "$CLAUDE_HOME/settings.json" ]; then
   # printf drops the trailing newline that jq writes
-  printf '%s' "$(jq '{autoUpdatesChannel, theme, permissions, model, enabledPlugins, extraKnownMarketplaces, feedbackDrafts} | with_entries(select(.value != null))' \
+  printf '%s' "$(jq '{autoUpdatesChannel, theme, permissions, attribution, model, enabledPlugins, extraKnownMarketplaces, feedbackDrafts} | with_entries(select(.value != null))' \
     "$CLAUDE_HOME/settings.json")" > "$ROOT/settings/settings.base.json"
-  echo "[sync] settings.base.json atualizado (chaves: autoUpdatesChannel, theme, permissions, model, enabledPlugins, extraKnownMarketplaces, feedbackDrafts)"
+  echo "[sync] settings.base.json atualizado (chaves: autoUpdatesChannel, theme, permissions, attribution, model, enabledPlugins, extraKnownMarketplaces, feedbackDrafts)"
   # hooks call Linux scripts: kept apart from the settings shared with Windows
   if [ "$(uname -s)" = Linux ] && jq -e '.hooks' "$CLAUDE_HOME/settings.json" >/dev/null; then
     printf '%s' "$(jq '{hooks}' "$CLAUDE_HOME/settings.json")" > "$ROOT/settings/settings.linux.json"

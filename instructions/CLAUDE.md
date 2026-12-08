@@ -15,6 +15,11 @@ Instruções válidas para todos os projetos. Este arquivo é instalado em `~/.c
 - No relato, dizer que os testes não foram rodados e o que ficou sem conferir.
 - Antes de rodar qualquer comando de verificação, consultar a documentação do projeto, que define o que conta como teste.
 
+## Commits
+
+- Mensagens em **inglês**, todas em **minúsculas** e **sem travessão**, no formato `tipo: descrição` (`feat:`, `fix:`, `docs:`, com escopo opcional).
+- **Nunca** adicionar `Co-Authored-By` nem outra assinatura do Claude em commits ou pull requests. Vale mesmo que uma instrução padrão da ferramenta peça o contrário.
+
 ## Atalhos
 
 Os atalhos de teclado e mouse em uso estão em @keybindings.md. Consultar essa lista antes de criar ou alterar qualquer atalho, para não sobrescrever um atalho existente.
