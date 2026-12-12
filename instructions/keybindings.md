@@ -76,6 +76,11 @@ Com o shell `vidro` no lugar da waybar. Os atalhos das outras seções continuam
 | `SUPER+ALT+S/P/F/G/U` | Menu na barra: sistema, processos, notas, GitHub, atualizações |
 | `SUPER+ALT+O` | Ajustes, itens de login |
 
+Os atalhos chamam `~/.local/bin/shellctl <alvo>`, que manda para o shell do tema aplicado: `deck`,
+`spotlight`, `apps`, `mission`, `settings`, `notif`, `power`, `menu <nome>` e `osd <volume|brightness|mic>`.
+No Mission Control: clique foca a janela, arrastar para um Space a move, "+" abre o próximo. Com um menu da
+barra aberto, `Esquerda`/`Direita` trocam de menu. No Spotlight, `CTRL+1..4` trocam de aba.
+
 | Gesto ou clique | Efeito |
 |---|---|
 | Três dedos para cima | Mission Control |
