@@ -24,7 +24,7 @@ Lista dos atalhos configurados nas máquinas de Mateus. Atualizar este arquivo s
 | `SUPER+SHIFT+ALT+V` | Apaga um item do histórico da área de transferência |
 | `SUPER+SHIFT+W` | Reinicia o papel de parede salvo (imagem ou cena ASCII, `vitral --restore desktop`) |
 | `SUPER+W` | Abre/fecha o vitral: faixa inferior para escolher o wallpaper do desktop, lock, greeter e GRUB |
-| `SUPER+P` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, nord); Enter aplica via `theme.py apply --reload` |
+| `SUPER+P` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, alucard, eink, nord); Enter aplica via `theme.py apply --reload` |
 | `SUPER+Z` | Abre/fecha o WhatsApp (ZapAngel), igual ao ícone da waybar |
 | `SUPER+J` | Alterna a divisão (layout dwindle) |
 | `SUPER+setas` | Movem e encaixam a janela em foco, como no Windows (tabela abaixo); não trocam o foco. Com o winsnap desligado (menu da waybar), movem o foco entre janelas (padrão do Hyprland) |
