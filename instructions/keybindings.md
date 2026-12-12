@@ -24,7 +24,7 @@ Lista dos atalhos configurados nas máquinas de Mateus. Atualizar este arquivo s
 | `SUPER+SHIFT+ALT+V` | Apaga um item do histórico da área de transferência |
 | `SUPER+SHIFT+W` | Reinicia o papel de parede salvo (imagem ou cena ASCII, `vitral --restore desktop`) |
 | `SUPER+W` | Abre/fecha o vitral: faixa inferior para escolher o wallpaper do desktop, lock, greeter e GRUB |
-| `SUPER+P` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, alucard, eink, nord); Enter aplica via `theme.py apply --reload` |
+| `SUPER+P` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, alucard, eink, nord, goldengate, goldengate-dark); Enter aplica via `theme.py apply --reload` |
 | `SUPER+Z` | Abre/fecha o WhatsApp (ZapAngel), igual ao ícone da waybar |
 | `SUPER+J` | Alterna a divisão (layout dwindle) |
 | `SUPER+setas` | Movem e encaixam a janela em foco, como no Windows (tabela abaixo); não trocam o foco. Com o winsnap desligado (menu da waybar), movem o foco entre janelas (padrão do Hyprland) |
@@ -60,6 +60,33 @@ Lista dos atalhos configurados nas máquinas de Mateus. Atualizar este arquivo s
 | Quarto inferior | Quarto ao lado | Quarto ao lado | Metade do mesmo lado | Solta, 1/4 da tela, centralizada |
 
 Logo após minimizar com `SUPER+baixo`, `SUPER+cima` restaura a janela, desde que o foco não tenha sido trocado para outra janela.
+
+## Temas glass (`goldengate`, `goldengate-dark`)
+
+Com o shell `vidro` no lugar da waybar. Os atalhos das outras seções continuam valendo; o que muda:
+
+| Atalho | Ação |
+|---|---|
+| `SUPER` (tocar e soltar) ou `SUPER+espaço` | Spotlight (no lugar do waydeck) |
+| `SUPER+SHIFT+espaço` | Grade de apps |
+| `SUPER+A` | Mission Control |
+| `SUPER+,` | Ajustes (System Settings) |
+| `SUPER+ALT+A/W/B/D/E` | Central de Controle no módulo: som, Wi-Fi, Bluetooth, tela, bateria |
+| `SUPER+ALT+N` / `SUPER+ALT+C` | Central de Notificações (com calendário e clima) |
+| `SUPER+ALT+S/P/F/G/U` | Menu na barra: sistema, processos, notas, GitHub, atualizações |
+| `SUPER+ALT+O` | Ajustes, itens de login |
+
+| Gesto ou clique | Efeito |
+|---|---|
+| Três dedos para cima | Mission Control |
+| Três dedos para baixo | Fecha o Mission Control, ou mostra as janelas do app |
+| Pinça com quatro dedos | Grade de apps |
+| Logo da barra | Menu do sistema (About, Ajustes, forçar encerramento, energia) |
+| Nome do app / "Window" / "Help" | Menus do app, da janela em foco e de ajuda |
+| Ícones à direita da barra | Menus extras, Spotlight e Central de Controle |
+| Relógio | Central de Notificações |
+| Clique num ícone do Dock | Abre ou foca o app |
+| Clique direito num ícone do Dock | Menu do app (abrir, fixar, fechar) |
 
 ## Widgets do desktop
 
