@@ -141,7 +141,7 @@ A barra fica **encostada no topo da tela**: jogar o mouse até a borda de cima j
 | Clique no ícone de atualizações (some sem pendências) | Menu de atualizações: "Update system" (yay -Syu no kitty), "Check now", pacotes por origem |
 | Clique do meio ou direito no ícone de atualizações | Consulta as atualizações agora |
 | Ícone de microfone ou tela (privacidade) | Aparece só enquanto algum app usa o microfone (laranja) ou compartilha a tela (vermelho) |
-| Clique no botão vermelho (power) | Menu de energia: desligar, reiniciar, bloquear, suspender, sair |
+| Clique no botão vermelho (power) | Waytile Power: desligar, reiniciar, bloquear, suspender, hibernar, sair (as que encerram a sessão e a hibernação pedem uma segunda escolha) |
 | Clique direito em qualquer espaço vazio da barra | Waytile de configurações abaixo do mouse: Reset waybar (reinicia), Open btop, switch "Window snapping" (desligado = autotiling padrão do Hyprland, `SUPER+setas` movem o foco e `SUPER+V` alterna flutuante; ligado = winsnap); de novo fecha |
 
 ## Waydeck (painel de apps, toque no SUPER)
