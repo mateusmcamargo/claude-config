@@ -25,7 +25,7 @@ Lista dos atalhos configurados nas máquinas de Mateus. Atualizar este arquivo s
 | `SUPER+SHIFT+W` | Reinicia o papel de parede salvo (imagem ou cena ASCII, `vitral --restore desktop`) |
 | `SUPER+W` | Abre/fecha o vitral: faixa inferior para escolher o wallpaper do desktop, lock, greeter e GRUB |
 | `SUPER+P` | Abre/fecha o palette: faixa inferior com previews dos temas (archangel, nord); Enter aplica via `theme.py apply --reload` |
-| `SUPER+Z` | Abre/fecha o WhatsApp (ZapZap), igual ao ícone da waybar |
+| `SUPER+Z` | Abre/fecha o WhatsApp (ZapAngel), igual ao ícone da waybar |
 | `SUPER+J` | Alterna a divisão (layout dwindle) |
 | `SUPER+setas` | Movem e encaixam a janela em foco, como no Windows (tabela abaixo); não trocam o foco. Com o winsnap desligado (menu da waybar), movem o foco entre janelas (padrão do Hyprland) |
 | `SUPER+SHIFT+esquerda` / `SUPER+SHIFT+direita` | Move a janela para o workspace anterior / próximo (com ou sem winsnap) |
@@ -123,7 +123,7 @@ A barra fica **encostada no topo da tela**: jogar o mouse até a borda de cima j
 | Clique do meio ou direito no ícone de processos | Para os contêineres rodando; inicia os parados quando nenhum roda |
 | Clique num lançador do centro (Firefox, VSCodium, nvim, FilmCraft) | Foca a janela do app (cliques seguidos alternam entre as janelas dele); só abre se não houver nenhuma |
 | Clique do meio num lançador | Abre uma nova janela do app |
-| Clique no ícone do WhatsApp (verde = mensagens não lidas) | Abre o ZapZap; de novo esconde a janela (continua recebendo mensagens) |
+| Clique no ícone do WhatsApp (verde = mensagens não lidas) | Abre o ZapAngel; de novo esconde a janela (continua recebendo mensagens) |
 | Clique no ícone da pena (Feather) | Menu das notas: nova nota, switch "Show notes", "All notes" e uma linha por nota |
 | Clique do meio ou direito no ícone da pena | Mostra ou esconde todas as notas (o ícone fica cinza enquanto escondidas) |
 | Clique no ícone de brilho (na bandeja) | Menu de tela: luz noturna, temperatura e agenda (sliders), brilho (slider) |
