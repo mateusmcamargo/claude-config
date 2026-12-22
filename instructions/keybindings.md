@@ -96,6 +96,7 @@ menu open, `Left`/`Right` switch menus. In Spotlight, `CTRL+1..4` switch tabs.
 | Arrows or scrolling over the Notification Center calendar | Navigates through the months; the dot returns to the current month |
 | Arrows, scrolling or digits in a time field of the Settings | Adjust the hour or the minutes (arrows and scrolling: minutes in steps of 15) |
 | Click / drag on the screenshot thumbnail (bottom right corner) | Opens it in satty / drops the file on an app; the X, right or middle click dismiss it, hovering keeps it on the screen |
+| `CTRL+Y` on a file in Spotlight, or "Quick Look" in Thunar's context menu | Quick Look; there: `Space`/`Esc` closes, `Enter` opens the file, `Left`/`Right` switch files, `Up`/`Down` scroll, `P` pauses |
 | Click on a Dock icon | Opens the app or brings its most recent window (does not cycle between windows); middle click opens another |
 | Right click on a Dock icon | App menu (windows, open, "Options" with pinning and showing in the files, hide, close) |
 | Dragging a Dock icon | Reorders; outwards removes; an open app dragged among the pinned ones is pinned (Thunar always stays first) |
