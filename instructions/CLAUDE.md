@@ -15,6 +15,11 @@ Instruções válidas para todos os projetos. Este arquivo é instalado em `~/.c
 - No relato, dizer que os testes não foram rodados e o que ficou sem conferir.
 - Antes de rodar qualquer comando de verificação, consultar a documentação do projeto, que define o que conta como teste.
 
+## Documentação
+
+- **Markdown só se atualiza em marcos.** Não atualizar documentação (`CLAUDE.md`, `docs/`, `README.md`, arquivos de estado ou progresso) a cada passo ou tarefa. Atualizar apenas ao fazer um commit, no fim da sessão, num patch ou versão, ou depois de uma mudança grande já testada e aprovada por mim. Um pedido direto para escrever ou alterar um documento continua valendo na hora.
+- A regra vale mesmo que a instrução de um projeto peça para atualizar na mesma tarefa.
+
 ## Commits
 
 - Mensagens em **inglês**, todas em **minúsculas** e **sem travessão**, no formato `tipo: descrição` (`feat:`, `fix:`, `docs:`, com escopo opcional).
