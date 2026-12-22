@@ -67,8 +67,9 @@ Com o shell `vidro` no lugar da waybar. Os atalhos das outras seções continuam
 
 | Atalho | Ação |
 |---|---|
-| `SUPER` (tocar e soltar) ou `SUPER+espaço` | Spotlight (no lugar do waydeck) |
-| `SUPER+SHIFT+espaço` | Grade de apps |
+| `SUPER` (tocar e soltar) ou `SUPER+SHIFT+espaço` | Grade de apps (no lugar do waydeck) |
+| `SUPER+espaço` | Spotlight |
+| `SUPER+R` | Spotlight na aba Apps, com os mesmos apps e pastas do menu rofi (`Tab`/`Shift+Tab` troca de pasta) |
 | `SUPER+A` | Mission Control |
 | `SUPER+,` | Ajustes (System Settings) |
 | `SUPER+ALT+A/W/B/D/E` | Central de Controle no módulo: som, Wi-Fi, Bluetooth, tela, bateria |
@@ -83,15 +84,24 @@ barra aberto, `Esquerda`/`Direita` trocam de menu. No Spotlight, `CTRL+1..4` tro
 
 | Gesto ou clique | Efeito |
 |---|---|
+| Semáforo na barra do Firefox | Vermelho fecha, amarelo minimiza, verde alterna entre solta e encaixada; clique duplo na barra faz o mesmo que o verde |
 | Três dedos para cima | Mission Control |
 | Três dedos para baixo | Fecha o Mission Control, ou mostra as janelas do app |
 | Pinça com quatro dedos | Grade de apps |
 | Logo da barra | Menu do sistema (About, Ajustes, forçar encerramento, energia) |
 | Nome do app / "Window" / "Help" | Menus do app, da janela em foco e de ajuda |
 | Ícones à direita da barra | Menus extras, Spotlight e Central de Controle |
+| Arrastar um ícone à direita da barra | Reordena (Spotlight, Central de Controle e relógio ficam fixos na ponta) |
 | Relógio | Central de Notificações |
-| Clique num ícone do Dock | Abre ou foca o app |
-| Clique direito num ícone do Dock | Menu do app (abrir, fixar, fechar) |
+| Setas ou rolagem sobre o calendário da Central de Notificações | Navega pelos meses; o ponto volta ao mês atual |
+| Setas, rolagem ou dígitos num campo de horário dos Ajustes | Ajustam a hora ou os minutos (setas e rolagem: minutos de 15 em 15) |
+| Clique num ícone do Dock | Abre o app ou traz a janela mais recente dele (não alterna entre janelas); clique do meio abre outra |
+| Clique direito num ícone do Dock | Menu do app (janelas, abrir, "Options" com fixar e mostrar nos arquivos, esconder, fechar) |
+| Arrastar um ícone do Dock | Reordena; para fora remove; um app aberto arrastado entre os fixados é fixado (o Thunar fica sempre em primeiro) |
+| Clique direito num widget | Menu do widget: tamanho (pequeno, médio, grande) e "Remove widget" (nos outros temas o clique direito remove direto) |
+| Arrastar um widget | Posição livre; encaixa nos vizinhos e no meio da tela, com linhas e contorno do destino; soltar no círculo com X, embaixo no centro, remove |
+| Arrastar um widget da lista (`SUPER+P`, aba Widgets, ou menu do desktop → Widgets) para a tela | Adiciona o widget onde for solto; `Esc`, soltar na lista ou no círculo com X cancela |
+| Clique no X no canto de um widget (com o palette ou a lista do menu do desktop aberta) | Remove o widget |
 
 ## Widgets do desktop
 
