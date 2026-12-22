@@ -1,22 +1,22 @@
-# Instruções globais
+# Global instructions
 
-A pasta `instructions/` contém as instruções que o Claude Code lê no início de toda sessão, em qualquer projeto. O script de instalação copia cada arquivo `.md` dessa pasta para `~/.claude/`.
+The `instructions/` folder contains the instructions that Claude Code reads at the start of every session, in any project. The installation script copies each `.md` file of that folder to `~/.claude/`.
 
-## Arquivos
+## Files
 
-| Arquivo | Destino | Conteúdo |
+| File | Destination | Content |
 |---|---|---|
-| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Preferências de código (comentários em inglês, indentação de 4 espaços e ausência de quebra de linha ao final do arquivo) e regra de execução de testes somente sob pedido |
-| `keybindings.md` | `~/.claude/keybindings.md` | Atalhos de teclado e mouse em uso (Hyprland, barra de título, Waybar, VSCodium, Neovim e outros programas) |
+| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Code preferences (comments in English, 4-space indentation and no newline at the end of the file) and the rule of running tests only on request |
+| `keybindings.md` | `~/.claude/keybindings.md` | Keyboard and mouse shortcuts in use (Hyprland, title bar, Waybar, VSCodium, Neovim and other programs) |
 
-O `CLAUDE.md` importa o `keybindings.md` com a referência `@keybindings.md`, resolvida a partir do diretório do próprio arquivo. Por esse motivo, os dois arquivos precisam ficar na mesma pasta.
+`CLAUDE.md` imports `keybindings.md` with the `@keybindings.md` reference, resolved from the directory of the file itself. For this reason, the two files must stay in the same folder.
 
-## Regras de instalação
+## Installation rules
 
-1. Um arquivo idêntico ao do repositório não é alterado, o que torna a execução repetida segura.
-2. Um arquivo existente e diferente é copiado para `<nome>.bak-<data e hora>` antes de ser substituído.
-3. Arquivos de `~/.claude` que não existem em `instructions/` não são alterados.
+1. A file identical to the repository's is not changed, which makes running it repeatedly safe.
+2. An existing, different file is copied to `<name>.bak-<date and time>` before being replaced.
+3. Files in `~/.claude` that do not exist in `instructions/` are not changed.
 
-## Manutenção
+## Maintenance
 
-Ao criar, alterar ou remover um atalho, atualizar `instructions/keybindings.md`. Alterações feitas diretamente em `~/.claude/CLAUDE.md` ou `~/.claude/keybindings.md` voltam ao repositório com o script `sync-from-local`, que copia apenas os arquivos já presentes em `instructions/`.
+When creating, changing or removing a shortcut, update `instructions/keybindings.md`. Changes made directly in `~/.claude/CLAUDE.md` or `~/.claude/keybindings.md` return to the repository with the `sync-from-local` script, which copies only the files already present in `instructions/`.

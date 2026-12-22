@@ -1,39 +1,39 @@
-# Preparação de máquina nova
+# Preparing a new machine
 
-Este documento descreve a sequência recomendada para configurar o Claude Code em uma máquina nova.
+This document describes the recommended sequence for configuring Claude Code on a new machine.
 
-## 1. Instalar os pré-requisitos
+## 1. Install the prerequisites
 
-| Item | Windows | Linux e macOS |
+| Item | Windows | Linux and macOS |
 |---|---|---|
-| Git | Git for Windows (inclui o Git Bash) | Gerenciador de pacotes (`apt`, `brew`) |
-| Claude Code | Instalador oficial, conforme a documentação do produto | Instalador oficial, conforme a documentação do produto |
-| Node.js (inclui o `npx`) | Instalador oficial ou `winget install OpenJS.NodeJS.LTS` | Gerenciador de pacotes (`apt`, `brew`) |
-| jq | Não necessário | `sudo apt install jq` ou `brew install jq` |
-| GitHub CLI (opcional) | `winget install GitHub.cli` | `apt` ou `brew` |
+| Git | Git for Windows (includes Git Bash) | Package manager (`apt`, `brew`) |
+| Claude Code | Official installer, according to the product documentation | Official installer, according to the product documentation |
+| Node.js (includes `npx`) | Official installer or `winget install OpenJS.NodeJS.LTS` | Package manager (`apt`, `brew`) |
+| jq | Not required | `sudo apt install jq` or `brew install jq` |
+| GitHub CLI (optional) | `winget install GitHub.cli` | `apt` or `brew` |
 
-## 2. Executar a instalação
+## 2. Run the installation
 
-Utilizar o comando de uma linha descrito no [README](../README.md) ou clonar o repositório e executar o script correspondente ao sistema operacional.
+Use the one-line command described in the [README](../README.md) or clone the repository and run the script for the operating system.
 
-## 3. Instalar o navegador do Playwright
+## 3. Install the Playwright browser
 
-O servidor MCP `playwright`, ativado por projeto (ver [settings.md](settings.md)), utiliza o Chromium distribuído pelo Playwright. A instalação é feita uma única vez por máquina e não requer privilégios de administrador:
+The `playwright` MCP server, enabled per project (see [settings.md](settings.md)), uses the Chromium distributed by Playwright. It is installed once per machine and does not require administrator privileges:
 
 ```bash
 npx -y -p @playwright/mcp@latest playwright install chromium
 ```
 
-O comando utiliza a mesma versão do Playwright empregada pelo servidor MCP, o que garante a compatibilidade do navegador. Em distribuições Linux sem suporte oficial, como o Arch Linux, o Playwright emite um aviso e instala a versão compilada para Ubuntu, que funciona normalmente.
+The command uses the same Playwright version as the MCP server, which guarantees browser compatibility. On Linux distributions without official support, such as Arch Linux, Playwright shows a warning and installs the build made for Ubuntu, which works normally.
 
-## 4. Autenticar
+## 4. Authenticate
 
 ```bash
-claude        # primeira execução: autenticação da conta
-gh auth login # opcional, para operações com o GitHub
+claude        # first run: account authentication
+gh auth login # optional, for GitHub operations
 ```
 
-## 5. Verificar
+## 5. Verify
 
 ```powershell
 .\scripts\doctor.ps1
@@ -43,9 +43,9 @@ gh auth login # opcional, para operações com o GitHub
 ./scripts/doctor.sh
 ```
 
-O resultado deve indicar todos os itens como `[ok]`. Itens marcados como `[falta]` incluem a ação corretiva.
+The result must show every item as `[ok]`. Items marked as `[missing]` include the corrective action.
 
-## Observações
+## Notes
 
-- As skills sincronizadas pertencem à conta e são restauradas após a autenticação.
-- Credenciais não fazem parte deste repositório e devem ser informadas em cada máquina.
+- The synchronized skills belong to the account and are restored after authentication.
+- Credentials are not part of this repository and must be provided on each machine.

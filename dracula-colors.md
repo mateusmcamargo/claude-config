@@ -1,44 +1,44 @@
-# Paleta Dracula
+# Dracula palette
 
-Referência de cores do tema Dracula para a personalização do Arch (editor, terminal, WM/DE, apps).
-Fonte: paleta oficial em https://draculatheme.com/contribute
+Color reference of the Dracula theme for customizing Arch (editor, terminal, WM/DE, apps).
+Source: official palette at https://draculatheme.com/contribute
 
-## Cores principais
+## Main colors
 
-| Nome | Hex | Uso comum |
+| Name | Hex | Common use |
 |---|---|---|
-| Background | `#282a36` | Fundo de janelas, editor e terminal |
-| Current Line / Selection | `#44475a` | Linha atual, seleção, bordas inativas |
-| Foreground | `#f8f8f2` | Texto principal |
-| Comment | `#6272a4` | Comentários, texto secundário |
-| Cyan | `#8be9fd` | Tipos, links, destaques |
-| Green | `#50fa7b` | Strings, sucesso, funções |
-| Orange | `#ffb86c` | Parâmetros, avisos suaves |
-| Pink | `#ff79c6` | Keywords, borda da janela ativa |
-| Purple | `#bd93f9` | Constantes, acento principal |
-| Red | `#ff5555` | Erros, alertas |
-| Yellow | `#f1fa8c` | Strings, avisos |
+| Background | `#282a36` | Background of windows, editor and terminal |
+| Current Line / Selection | `#44475a` | Current line, selection, inactive borders |
+| Foreground | `#f8f8f2` | Main text |
+| Comment | `#6272a4` | Comments, secondary text |
+| Cyan | `#8be9fd` | Types, links, highlights |
+| Green | `#50fa7b` | Strings, success, functions |
+| Orange | `#ffb86c` | Parameters, mild warnings |
+| Pink | `#ff79c6` | Keywords, border of the active window |
+| Purple | `#bd93f9` | Constants, main accent |
+| Red | `#ff5555` | Errors, alerts |
+| Yellow | `#f1fa8c` | Strings, warnings |
 
 ## Extra
 
-| Nome | Hex | Uso comum |
+| Name | Hex | Common use |
 |---|---|---|
-| Background escuro | `#21222c` | Barras laterais, painéis, "preto" ANSI |
+| Dark background | `#21222c` | Sidebars, panels, ANSI "black" |
 
-## Cores ANSI do terminal
+## Terminal ANSI colors
 
-| Cor | Normal | Brilhante |
+| Color | Normal | Bright |
 |---|---|---|
-| Preto | `#21222c` | `#6272a4` |
-| Vermelho | `#ff5555` | `#ff6e6e` |
-| Verde | `#50fa7b` | `#69ff94` |
-| Amarelo | `#f1fa8c` | `#ffffa5` |
-| Azul | `#bd93f9` | `#d6acff` |
+| Black | `#21222c` | `#6272a4` |
+| Red | `#ff5555` | `#ff6e6e` |
+| Green | `#50fa7b` | `#69ff94` |
+| Yellow | `#f1fa8c` | `#ffffa5` |
+| Blue | `#bd93f9` | `#d6acff` |
 | Magenta | `#ff79c6` | `#ff92df` |
-| Ciano | `#8be9fd` | `#a4ffff` |
-| Branco | `#f8f8f2` | `#ffffff` |
+| Cyan | `#8be9fd` | `#a4ffff` |
+| White | `#f8f8f2` | `#ffffff` |
 
-## Formatos úteis
+## Useful formats
 
 - Hyprland (`rgba`): `rgba(bd93f9ff)`, `rgba(ff79c6ff)`, `rgba(44475aaa)`
 - CSS: `--bg: #282a36; --fg: #f8f8f2; --purple: #bd93f9; --pink: #ff79c6;`

@@ -1,6 +1,6 @@
-﻿# Instala a configuração do Claude Code nesta máquina (Windows PowerShell 5.1 ou superior).
-# Uso: .\scripts\setup.ps1 [-DryRun]
-# Também pode ser executado sem clonar: irm <url> | iex
+﻿# Installs the Claude Code configuration on this machine (Windows PowerShell 5.1 or later).
+# Usage: .\scripts\setup.ps1 [-DryRun]
+# Can also be run without cloning: irm <url> | iex
 param([switch]$DryRun)
 
 $ErrorActionPreference = 'Stop'
@@ -8,25 +8,25 @@ $Repo = 'mateusmcamargo/claude-config'
 $ClaudeHome = if ($env:CLAUDE_HOME) { $env:CLAUDE_HOME } else { Join-Path $HOME '.claude' }
 
 function Info($m) { Write-Host "[setup] $m" }
-function Plan($m) { if ($DryRun) { Write-Host "[simulação] $m" } else { Info $m } }
+function Plan($m) { if ($DryRun) { Write-Host "[simulation] $m" } else { Info $m } }
 
-# Localiza a raiz do repositório; se executado via irm | iex, baixa uma cópia temporária
+# Finds the repository root; when run through irm | iex, downloads a temporary copy
 $root = $null
 if ($PSScriptRoot) { $root = Split-Path $PSScriptRoot -Parent }
 if (-not $root -or -not (Test-Path (Join-Path $root 'settings\settings.base.json'))) {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ("claude-config-" + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $tmp | Out-Null
     $zip = Join-Path $tmp 'repo.zip'
-    Info "Baixando $Repo..."
+    Info "Downloading $Repo..."
     Invoke-WebRequest -UseBasicParsing "https://github.com/$Repo/archive/refs/heads/main.zip" -OutFile $zip
     Expand-Archive $zip -DestinationPath $tmp
     $root = Join-Path $tmp 'claude-config-main'
 }
 
-# Pré-requisitos (apenas avisos)
+# Prerequisites (warnings only)
 foreach ($cmd in 'git', 'claude') {
     if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
-        Write-Warning "Comando '$cmd' não encontrado no PATH. Consulte docs/new-machine.md."
+        Write-Warning "Command '$cmd' not found in PATH. See docs/new-machine.md."
     }
 }
 
@@ -46,7 +46,7 @@ $settingsPath = Join-Path $ClaudeHome 'settings.json'
 $statusSrc = Join-Path $root 'statusline\statusline.ps1'
 $statusDst = Join-Path $ClaudeHome 'statusline.ps1'
 
-if (-not (Test-Path $ClaudeHome)) { Plan "Criando $ClaudeHome"; if (-not $DryRun) { New-Item -ItemType Directory -Path $ClaudeHome | Out-Null } }
+if (-not (Test-Path $ClaudeHome)) { Plan "Creating $ClaudeHome"; if (-not $DryRun) { New-Item -ItemType Directory -Path $ClaudeHome | Out-Null } }
 
 # Global instructions (CLAUDE.md and the files it imports, such as keybindings.md)
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -54,34 +54,34 @@ foreach ($src in Get-ChildItem (Join-Path $root 'instructions') -Filter '*.md') 
     $dst = Join-Path $ClaudeHome $src.Name
     if ((Test-Path $dst) -and ((Get-FileHash $dst).Hash -eq (Get-FileHash $src.FullName).Hash)) { continue }
     if (Test-Path $dst) {
-        Plan "Cópia de segurança: $dst.bak-$stamp"
+        Plan "Backup: $dst.bak-$stamp"
         if (-not $DryRun) { Copy-Item $dst "$dst.bak-$stamp" }
     }
-    Plan "Copiando instruções para $dst"
+    Plan "Copying instructions to $dst"
     if (-not $DryRun) { Copy-Item $src.FullName $dst -Force }
 }
 
 # Custom Claude Code themes
 foreach ($src in Get-ChildItem (Join-Path $root 'themes') -Filter '*.json') {
     $themes = Join-Path $ClaudeHome 'themes'
-    Plan "Copiando tema para $(Join-Path $themes $src.Name)"
+    Plan "Copying theme to $(Join-Path $themes $src.Name)"
     if (-not $DryRun) {
         New-Item -ItemType Directory -Path $themes -Force | Out-Null
         Copy-Item $src.FullName $themes -Force
     }
 }
 
-# Estado atual das configurações
+# Current state of the settings
 $current = New-Object psobject
 if (Test-Path $settingsPath) {
     $raw = Get-Content $settingsPath -Raw
     if ($raw -and $raw.Trim()) { $current = $raw | ConvertFrom-Json }
     $backup = "$settingsPath.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss')
-    Plan "Cópia de segurança: $backup"
+    Plan "Backup: $backup"
     if (-not $DryRun) { Copy-Item $settingsPath $backup }
 }
 
-Plan "Copiando barra de status para $statusDst"
+Plan "Copying status line to $statusDst"
 if (-not $DryRun) { Copy-Item $statusSrc $statusDst -Force }
 
 $base = Get-Content (Join-Path $root 'settings\settings.base.json') -Raw | ConvertFrom-Json
@@ -90,30 +90,30 @@ $cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -File "' + ($statusDst -re
 $status = [pscustomobject]@{ type = 'command'; command = $cmd }
 $current | Add-Member -NotePropertyName statusLine -NotePropertyValue $status -Force
 
-Plan "Gravando $settingsPath"
+Plan "Writing $settingsPath"
 if ($DryRun) {
     Write-Host ($current | ConvertTo-Json -Depth 10)
 } else {
     [IO.File]::WriteAllText($settingsPath, ($current | ConvertTo-Json -Depth 10), $utf8)
 }
 
-# Servidores MCP (registrados em ~/.claude.json pelo comando 'claude mcp', não por settings.json)
+# MCP servers (registered in ~/.claude.json by the 'claude mcp' command, not through settings.json)
 $mcp = Get-Content (Join-Path $root 'settings\mcp.json') -Raw | ConvertFrom-Json
 foreach ($s in $mcp.PSObject.Properties) {
     if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-        Write-Warning "Servidor MCP '$($s.Name)' não registrado: comando 'claude' ausente."
+        Write-Warning "MCP server '$($s.Name)' not registered: 'claude' command missing."
         continue
     }
     if (-not (Get-Command $s.Value.command -ErrorAction SilentlyContinue)) {
-        Write-Warning "O servidor MCP '$($s.Name)' requer '$($s.Value.command)' no PATH. Consulte docs/new-machine.md."
+        Write-Warning "MCP server '$($s.Name)' requires '$($s.Value.command)' in PATH. See docs/new-machine.md."
     }
     cmd /c "claude mcp get $($s.Name) >nul 2>&1"
-    if ($LASTEXITCODE -eq 0) { Info "Servidor MCP '$($s.Name)' já registrado"; continue }
-    Plan "Registrando servidor MCP '$($s.Name)'"
+    if ($LASTEXITCODE -eq 0) { Info "MCP server '$($s.Name)' already registered"; continue }
+    Plan "Registering MCP server '$($s.Name)'"
     if (-not $DryRun) {
         $json = $s.Value | ConvertTo-Json -Compress
         claude mcp add-json --scope user $s.Name ($json -replace '"', '\"') | Out-Null
     }
 }
 
-if (-not $DryRun) { Info 'Concluído. Execute "claude" para autenticar, se necessário.' }
+if (-not $DryRun) { Info 'Done. Run "claude" to authenticate, if needed.' }

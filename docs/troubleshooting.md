@@ -1,43 +1,43 @@
-# Solução de problemas
+# Troubleshooting
 
-## O PowerShell bloqueia a execução do script
+## PowerShell blocks the script
 
-Mensagem típica: "a execução de scripts foi desabilitada neste sistema".
+Typical message: "running scripts is disabled on this system".
 
-Executar o script ignorando a política apenas nesta chamada:
+Run the script ignoring the policy only for this call:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
 
-## `jq` não encontrado (Linux e macOS)
+## `jq` not found (Linux and macOS)
 
-Instalar o `jq` com `sudo apt install jq` ou `brew install jq` e executar o setup novamente.
+Install `jq` with `sudo apt install jq` or `brew install jq` and run the setup again.
 
-## A barra de status não aparece
+## The status line does not appear
 
-1. Executar `scripts/doctor` e verificar o item `statusLine configurado`.
-2. Conferir se o caminho em `statusLine.command` dentro de `~/.claude/settings.json` existe.
-3. Reiniciar o Claude Code.
-4. Executar o teste manual descrito em [statusline.md](statusline.md) para identificar erros do script.
+1. Run `scripts/doctor` and check the `statusLine configured` item.
+2. Check that the path in `statusLine.command` inside `~/.claude/settings.json` exists.
+3. Restart Claude Code.
+4. Run the manual test described in [statusline.md](statusline.md) to identify script errors.
 
-## Caracteres acentuados ou ícones aparecem incorretos
+## Accented characters or icons appear incorrectly
 
-Utilizar um terminal com codificação UTF-8 e fonte que contenha os símbolos usados (barras e emojis). No Windows, o Windows Terminal é recomendado.
+Use a terminal with UTF-8 encoding and a font that contains the symbols used (bars and emojis). On Windows, Windows Terminal is recommended.
 
-## `settings.json` inválido
+## Invalid `settings.json`
 
-O setup cria uma cópia de segurança antes de alterar o arquivo. Para restaurar:
+The setup creates a backup copy before changing the file. To restore it:
 
 ```powershell
-Copy-Item "$HOME\.claude\settings.json.bak-<data e hora>" "$HOME\.claude\settings.json" -Force
+Copy-Item "$HOME\.claude\settings.json.bak-<date and time>" "$HOME\.claude\settings.json" -Force
 ```
 
-## Testar sem alterar a configuração real
+## Testing without changing the real configuration
 
-Definir `CLAUDE_HOME` para um diretório temporário e usar a simulação:
+Set `CLAUDE_HOME` to a temporary directory and use the simulation:
 
 ```powershell
-$env:CLAUDE_HOME = "$env:TEMP\claude-teste"
+$env:CLAUDE_HOME = "$env:TEMP\claude-test"
 .\scripts\setup.ps1 -DryRun
 ```

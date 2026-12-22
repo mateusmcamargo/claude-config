@@ -1,52 +1,52 @@
-# Barra de status
+# Status line
 
-A barra de status exibe três linhas e é executada pelo Claude Code a cada atualização da interface. O Claude Code envia um JSON pela entrada padrão; o script interpreta esse conteúdo e imprime o texto formatado.
+The status line shows three lines and is run by Claude Code on every interface update. Claude Code sends a JSON through standard input; the script parses it and prints the formatted text.
 
-## Arquivos
+## Files
 
-| Sistema | Arquivo | Dependências |
+| System | File | Dependencies |
 |---|---|---|
-| Windows | `statusline/statusline.ps1` | PowerShell e `git` |
-| Linux e macOS | `statusline/statusline.sh` | `bash`, `jq` e `git` |
+| Windows | `statusline/statusline.ps1` | PowerShell and `git` |
+| Linux and macOS | `statusline/statusline.sh` | `bash`, `jq` and `git` |
 
-## Conteúdo exibido
+## Displayed content
 
-### Linux e macOS
+### Linux and macOS
 
-| Linha | Itens |
+| Line | Items |
 |---|---|
-| 1 | Uso do limite de 5 horas, tempo até o reinício, nome do repositório e ramo atual |
-| 2 | Uso do limite semanal, tempo até o reinício e último arquivo manipulado |
-| 3 | Modelo, uso do contexto, última ação, linhas adicionadas e removidas, total de tokens, taxa de acerto do cache de prompt e duração da sessão |
+| 1 | Usage of the 5-hour limit, time until reset, repository name and current branch |
+| 2 | Usage of the weekly limit, time until reset and last file handled |
+| 3 | Model, context usage, last action, lines added and removed, total tokens, prompt cache hit rate and session duration |
 
-Os valores dos limites são compartilhados entre as sessões por arquivos em `~/.cache/claude-statusline`. A versão para Linux utiliza glifos de uma Nerd Font e grava, em `$XDG_RUNTIME_DIR/claudebar`, o modelo, o esforço e o modo de permissão exibidos na barra de título das janelas (plugin `winsnap`, do repositório `arch-config`).
+The limit values are shared between sessions through files in `~/.cache/claude-statusline`. The Linux version uses glyphs from a Nerd Font and writes, in `$XDG_RUNTIME_DIR/claudebar`, the model, the effort and the permission mode shown in the window title bar (`winsnap` plugin, from the `arch-config` repository).
 
 ### Windows
 
-A versão para Windows ainda utiliza o layout anterior: uso do contexto na linha 1 e uso semanal na linha 2, sem o limite de 5 horas.
+The Windows version still uses the previous layout: context usage on line 1 and weekly usage on line 2, without the 5-hour limit.
 
-A taxa de acerto do cache é a razão entre os tokens lidos do cache e o total de tokens de entrada da última chamada à API (lidos, gravados e não armazenados). Verde indica 90% ou mais, amarelo de 70% a 89% e vermelho abaixo de 70%. O item é omitido enquanto não houver chamada registrada.
+The cache hit rate is the ratio between the tokens read from the cache and the total input tokens of the last API call (read, written and not cached). Green means 90% or more, yellow from 70% to 89% and red below 70%. The item is omitted while no call has been recorded.
 
-Os itens de limite de uso dependem do campo `rate_limits`, disponível apenas em alguns planos.
+The usage limit items depend on the `rate_limits` field, available only on some plans.
 
-## Cores das barras
+## Bar colors
 
-| Faixa de uso | Cor |
+| Usage range | Color |
 |---|---|
-| Abaixo de 50% | Verde |
-| De 50% a 79% | Amarelo |
-| 80% ou mais | Vermelho |
+| Below 50% | Green |
+| From 50% to 79% | Yellow |
+| 80% or more | Red |
 
-## Campos lidos do JSON
+## Fields read from the JSON
 
-`model.display_name`, `workspace.current_dir`, `context_window.used_percentage`, `context_window.current_usage`, `context_window.total_input_tokens`, `context_window.total_output_tokens`, `cost.total_duration_ms`, `cost.total_lines_added`, `cost.total_lines_removed`, `transcript_path` e `rate_limits.five_hour`, `rate_limits.seven_day`, `effort.level` e `model.id`.
+`model.display_name`, `workspace.current_dir`, `context_window.used_percentage`, `context_window.current_usage`, `context_window.total_input_tokens`, `context_window.total_output_tokens`, `cost.total_duration_ms`, `cost.total_lines_added`, `cost.total_lines_removed`, `transcript_path` and `rate_limits.five_hour`, `rate_limits.seven_day`, `effort.level` and `model.id`.
 
-## Teste manual
+## Manual test
 
 ```powershell
-'{"model":{"display_name":"Teste"},"context_window":{"used_percentage":42}}' | powershell -NoProfile -File statusline\statusline.ps1
+'{"model":{"display_name":"Test"},"context_window":{"used_percentage":42}}' | powershell -NoProfile -File statusline\statusline.ps1
 ```
 
-## Personalização
+## Customization
 
-As duas versões devem manter o mesmo layout. Ao alterar uma, aplicar a mudança equivalente na outra e atualizar este documento.
+The two versions must keep the same layout. When changing one, apply the equivalent change to the other and update this document.

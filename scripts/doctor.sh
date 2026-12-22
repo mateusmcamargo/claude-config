@@ -1,29 +1,29 @@
 #!/usr/bin/env bash
-# Verifica pré-requisitos e se a configuração está aplicada (Linux e macOS).
-# Uso: ./scripts/doctor.sh
+# Checks the prerequisites and whether the configuration is applied (Linux and macOS).
+# Usage: ./scripts/doctor.sh
 CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
-falhas=0
+missing=0
 
-check() { # $1=condição (0 = ok) $2=nome $3=dica
-  if [ "$1" = 0 ]; then echo "[ok]    $2"; else echo "[falta] $2. $3"; falhas=$((falhas + 1)); fi
+check() { # $1=condition (0 = ok) $2=name $3=hint
+  if [ "$1" = 0 ]; then echo "[ok]    $2"; else echo "[missing] $2. $3"; missing=$((missing + 1)); fi
 }
 has() { command -v "$1" >/dev/null 2>&1; echo $?; }
 
-check "$(has git)" 'git instalado' 'Instale o git pelo gerenciador de pacotes.'
-check "$(has jq)" 'jq instalado' 'Instale com apt ou brew.'
-check "$(has claude)" 'claude instalado' 'Consulte docs/new-machine.md.'
-check "$(has gh)" 'gh instalado (opcional)' 'Necessário apenas para publicar repositórios.'
+check "$(has git)" 'git installed' 'Install git with the package manager.'
+check "$(has jq)" 'jq installed' 'Install it with apt or brew.'
+check "$(has claude)" 'claude installed' 'See docs/new-machine.md.'
+check "$(has gh)" 'gh installed (optional)' 'Only needed to publish repositories.'
 
 S="$CLAUDE_HOME/settings.json"
 if [ -f "$S" ] && jq empty "$S" >/dev/null 2>&1; then v=0; else v=1; fi
-check "$v" 'settings.json existe e é um JSON válido' 'Execute scripts/setup.sh.'
+check "$v" 'settings.json exists and is valid JSON' 'Run scripts/setup.sh.'
 if [ "$v" = 0 ]; then
-  check "$([ "$(jq -r .theme "$S")" = custom:archangel ]; echo $?)" 'tema archangel' 'Execute scripts/setup.sh.'
-  check "$([ "$(jq -r .permissions.defaultMode "$S")" = plan ]; echo $?)" 'modo de permissão plan' 'Execute scripts/setup.sh.'
-  check "$([ "$(jq -r '.statusLine.command // empty' "$S")" != '' ]; echo $?)" 'statusLine configurado' 'Execute scripts/setup.sh.'
+  check "$([ "$(jq -r .theme "$S")" = custom:archangel ]; echo $?)" 'archangel theme' 'Run scripts/setup.sh.'
+  check "$([ "$(jq -r .permissions.defaultMode "$S")" = plan ]; echo $?)" 'plan permission mode' 'Run scripts/setup.sh.'
+  check "$([ "$(jq -r '.statusLine.command // empty' "$S")" != '' ]; echo $?)" 'statusLine configured' 'Run scripts/setup.sh.'
 fi
-check "$([ -f "$CLAUDE_HOME/statusline.sh" ]; echo $?)" 'statusline.sh instalado' 'Execute scripts/setup.sh.'
-check "$([ -f "$CLAUDE_HOME/CLAUDE.md" ]; echo $?)" 'instruções globais (CLAUDE.md) instaladas' 'Execute scripts/setup.sh.'
+check "$([ -f "$CLAUDE_HOME/statusline.sh" ]; echo $?)" 'statusline.sh installed' 'Run scripts/setup.sh.'
+check "$([ -f "$CLAUDE_HOME/CLAUDE.md" ]; echo $?)" 'global instructions (CLAUDE.md) installed' 'Run scripts/setup.sh.'
 
-if [ "$falhas" -gt 0 ]; then echo "$falhas item(ns) pendente(s)."; exit 1; fi
-echo 'Configuração aplicada.'
+if [ "$missing" -gt 0 ]; then echo "$missing item(s) pending."; exit 1; fi
+echo 'Configuration applied.'
