@@ -61,6 +61,8 @@ List of the shortcuts configured on Mateus's machines. Update this file whenever
 
 Right after minimizing with `SUPER+down`, `SUPER+up` restores the window, as long as the focus has not moved to another window.
 
+Picture-in-Picture windows never snap, so they keep the ratio of the video: only `SUPER+down` (minimize) and the restore work on them.
+
 ## Glass themes (`goldengate`, `goldengate-dark`)
 
 With the `vidro` shell in place of the waybar. The shortcuts of the other sections still apply; what changes:
@@ -95,6 +97,9 @@ menu open, `Left`/`Right` switch menus. In Spotlight, `CTRL+1..4` switch tabs.
 | Bar logo | System menu (About, Settings, force quit, power) |
 | App name / "Window" / "Help" | Menus of the app, of the focused window and of help |
 | Icons on the right of the bar | Extra menus, Spotlight and Control Center |
+| "Edit Menu Bar" at the end of the Control Center | Chooses which icons show on the right of the bar; `Left` goes back |
+| Dynamic Island (center of the bar) | Opens the controls of the recording or the music; `Esc` or a click outside closes |
+| Live Activity (capsule on the right of the bar) | Opens the same controls in a panel; again, or `Esc`, closes |
 | Dragging an icon on the right of the bar | Reorders (Spotlight, Control Center and the clock stay fixed at the end) |
 | Clock | Notification Center |
 | Arrows or scrolling over the Notification Center calendar | Navigates through the months; the dot returns to the current month |
