@@ -14,7 +14,7 @@ List of the shortcuts configured on Mateus's machines. Update this file whenever
 | `SUPER+SHIFT+F` | Opens a new Firefox private window |
 | `SUPER` (tap and release, with no other key) | Opens/closes the waydeck: panel that slides from under the waybar with sections for apps, search, recent files and system information |
 | `SUPER+R` | Opens the application menu (rofi, with folders; Tab/Shift+Tab switches folder) |
-| `SUPER+/` (also `/` on the numeric keypad or `SUPER+AltGr+Q`) | Opens the shortcut sheet (rofi, with filter); repeating closes it |
+| `SUPER+/` (also `/` on the numeric keypad or `SUPER+AltGr+Q`) | Opens the shortcut sheet (rofi, with filter; a vidro panel on the glass themes); repeating closes it |
 | `SUPER+C` | Same as `ALT+F4`: closes the focused window; with no window on the visible workspace, opens the power menu |
 | `ALT+F4` | Closes the focused window; with no window on the visible workspace, opens the power menu |
 | `SUPER+M` | Ends the session |
@@ -72,13 +72,17 @@ With the `vidro` shell in place of the waybar. The shortcuts of the other sectio
 | `SUPER+R` | Spotlight on the Apps tab, with the same apps and folders as the rofi menu (`Tab`/`Shift+Tab` switches folder) |
 | `SUPER+A` | Mission Control |
 | `SUPER+,` | Settings (System Settings) |
+| `SUPER+/` | Shortcut sheet in a glass panel: typing filters, `Up`/`Down` scroll, `Esc` closes |
+| `SUPER+SHIFT+V` | Clipboard history in Spotlight: `Enter` or click pastes the item into the active window |
+| `SUPER+SHIFT+ALT+V` | The same list, to delete: `Enter` or click deletes the item and the list stays open |
 | `SUPER+ALT+A/W/B/D/E` | Control Center on the module: sound, Wi-Fi, Bluetooth, display, battery |
 | `SUPER+ALT+N` / `SUPER+ALT+C` | Notification Center (with calendar and weather) |
 | `SUPER+ALT+S/P/F/G/U` | Menu in the bar: system, processes, notes, GitHub, updates |
 | `SUPER+ALT+O` | Settings, login items |
 
 The shortcuts call `~/.local/bin/shellctl <target>`, which sends to the shell of the applied theme: `deck`,
-`spotlight`, `apps`, `mission`, `settings`, `notif`, `power`, `menu <name>` and `osd <volume|brightness|mic>`.
+`spotlight`, `apps`, `mission`, `settings`, `notif`, `power`, `menu <name>`, `keys`, `clip [delete]` and
+`osd <volume|brightness|mic>`.
 In Mission Control: click focuses the window, dragging to a Space moves it, "+" opens the next one. With a bar
 menu open, `Left`/`Right` switch menus. In Spotlight, `CTRL+1..4` switch tabs.
 
